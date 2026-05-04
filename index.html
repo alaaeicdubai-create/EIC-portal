@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>EIC Marketplace</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+
+</head>
+
+<body style="font-family:Arial; text-align:center; background:#111; color:white;">
+
+<h1>EIC Marketplace</h1>
+
+<input id="name" placeholder="اسم العضوية">
+<input id="price" placeholder="السعر">
+<button onclick="add()">نشر</button>
+
+<div id="data"></div>
+
+<script>
+const supabase = window.supabase.createClient(
+  "PUT_URL_HERE",
+  "PUT_KEY_HERE"
+);
+
+async function add() {
+  let name = document.getElementById("name").value;
+  let price = document.getElementById("price").value;
+
+  await supabase.from("listings").insert([
+    { membership_name: name, price: price }
+  ]);
+
+  load();
+}
+
+async function load() {
+  let { data } = await supabase.from("listings").select("*");
+
+  document.getElementById("data").innerHTML =
+    data.map(x => `<p>${x.membership_name} - ${x.price}</p>`).join("");
+}
+
+load();
+</script>
+
+</body>
+</html>
